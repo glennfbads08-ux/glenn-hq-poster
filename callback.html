@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Signing in · Glenn HQ Poster</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><strong>Glenn HQ Poster</strong><nav><a href="index.html">Home</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></nav></header>
+<h1>Finishing sign-in</h1>
+<p id="msg">Handing the sign-in back to Glenn HQ Poster on this computer…</p>
+<p class="muted">This page only passes TikTok's one-time sign-in code to the Glenn HQ Poster app running on the owner's own computer (localhost). Nothing is stored here.</p>
+<script>
+(function () {
+  var q = new URLSearchParams(window.location.search);
+  var msg = document.getElementById("msg");
+  if (q.get("error")) {
+    msg.textContent = "TikTok sign-in was not completed (" + q.get("error") + "). You can close this page.";
+    return;
+  }
+  if (!q.get("code")) {
+    msg.textContent = "No sign-in code found. Start the sign-in again from Glenn HQ Poster.";
+    return;
+  }
+  var out = new URLSearchParams();
+  ["code", "state", "scopes"].forEach(function (k) { if (q.get(k) !== null) out.set(k, q.get(k)); });
+  window.location.replace("http://localhost:8768/callback?" + out.toString());
+})();
+</script>
+</main></body></html>
